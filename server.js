@@ -43,6 +43,14 @@ function buildLeads() {
   return [...subLeads, ...ticketLeads];
 }
 
+app.get('/', (_req, res) => res.json({
+  service: 'clixedge-design-api',
+  status: 'running',
+  note: 'All endpoints live under /api/*',
+  health: '/api/health',
+  frontend: 'https://suneha3.github.io/clixedge-design/'
+}));
+
 app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'clixedge-design-api' }));
 
 // ---------- Auth ----------
